@@ -17,6 +17,17 @@ cryptographically in the attestation chain.
 
 ---
 
+## Where this repository lives (since 2026-11-14)
+
+- **Canonical repository:** [Forgejo `kbalinthunor/Rust-DevSecOps-Demo`](https://forgejo.remote.kovacsbalinthunor.com/kbalinthunor/Rust-DevSecOps-Demo). CI runs on Forgejo Actions (`.forgejo/workflows/devsecops-pipeline.yml`).
+- **GitHub (`MemerGamer/Rust-DevSecOps-Demo`) is a read-only push mirror.** Nobody pushes to GitHub for this repository, neither the owner nor agents: Forgejo force-pushes to it and deletes refs that exist only on GitHub, so any push, web edit, merge or bot commit made there is overwritten or deleted at the next mirror sync.
+- **Issues and pull requests:** the GitHub ones (#1 to #16) are an archive only and are cited as `GH#n`; merging one of them on GitHub would be undone by the next sync. New issues and pull requests go to Forgejo and are cited as `FJ#n`.
+- **Dependabot** is switched off (its configuration file was removed at the cutover). Dependency updates move to Renovate on Forgejo.
+- **History:** the last commit that ran the GitHub Actions pipeline is tagged `forgejo-cutover/last-github-ci`; the GitHub Actions run history stays on GitHub.
+- **Signing keys:** pipeline runs on Forgejo sign their attestations with test keys, which differ from the keys of the GitHub period, until the signing job is isolated. The "CI/CD setup (GitHub Actions)" section below describes the GitHub period; on Forgejo the same eight secret names are repository secrets.
+
+---
+
 ## What the pipeline catches
 
 | Check | Tool | Issue introduced | Severity |
